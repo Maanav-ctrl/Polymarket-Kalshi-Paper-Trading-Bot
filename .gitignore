@@ -1,0 +1,16 @@
+# secrets -- never commit API keys
+.env
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# runtime output
+results.json
+
+# model / embedding cache
+.fastembed_cache/
+local_cache/
