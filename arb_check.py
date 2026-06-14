@@ -8,13 +8,20 @@ would surface false arbitrages, which is exactly what we must not do.
 import os
 import re
 import json
+import time
+from datetime import date
 
-import google.generativeai as genai
+from google import genai
+from google.genai import errors as genai_errors
 
 from config import GEMINI_MODEL, GEMINI_API_KEY_ENV
 
 PROMPT = """You audit two prediction-market contracts from different venues to \
 determine the logical relationship between their YES outcomes.
+
+For context, today's date is {today}. Resolve relative time references using it --
+e.g. "the next US presidential election" means the November 2028 election, since
+the 2024 election has already happened.
 
 Contract A (Polymarket): "{q_poly}"
 Contract B (Kalshi):     "{q_kalshi}"
@@ -38,12 +45,11 @@ class GeminiUnavailable(RuntimeError):
     """Raised when no API key is configured for the required LLM step."""
 
 
-_configured = False
+_client = None
 
 
-def require_key() -> None:
-    """Fail fast (before any expensive work) if the LLM key is missing."""
-    global _configured
+def _get_client() -> genai.Client:
+    global _client
     key = os.environ.get(GEMINI_API_KEY_ENV)
     if not key:
         raise GeminiUnavailable(
@@ -54,18 +60,37 @@ def require_key() -> None:
             "Get a free key at https://aistudio.google.com/apikey and put it in a "
             ".env file as GEMINI_API_KEY=..."
         )
-    if not _configured:
-        genai.configure(api_key=key)
-        _configured = True
+    if _client is None:
+        _client = genai.Client(api_key=key)
+    return _client
+
+
+def require_key() -> None:
+    """Fail fast (before any expensive work) if the LLM key is missing."""
+    _get_client()
+
+
+def _generate(prompt: str, max_retries: int = 5) -> str:
+    """Call Gemini, backing off on rate-limit (429 / RESOURCE_EXHAUSTED)."""
+    client = _get_client()
+    for attempt in range(max_retries):
+        try:
+            resp = client.models.generate_content(model=GEMINI_MODEL, contents=prompt)
+            return (resp.text or "").strip()
+        except genai_errors.APIError as exc:
+            transient = getattr(exc, "code", None) == 429 or "RESOURCE_EXHAUSTED" in str(exc)
+            if transient and attempt < max_retries - 1:
+                time.sleep(8 * (attempt + 1))
+                continue
+            raise
+    return ""
 
 
 def classify(q_poly: str, q_kalshi: str) -> dict:
     """Return {"relation", "confidence", "reasoning"} for a candidate pair."""
-    require_key()
-    model = genai.GenerativeModel(GEMINI_MODEL)
-    resp = model.generate_content(PROMPT.format(q_poly=q_poly, q_kalshi=q_kalshi))
+    text = _generate(PROMPT.format(today=date.today().isoformat(),
+                                   q_poly=q_poly, q_kalshi=q_kalshi))
 
-    text = (resp.text or "").strip()
     match = re.search(r"\{.*\}", text, re.S)
     if not match:
         return {"relation": "unrelated", "confidence": 0.0,

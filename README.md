@@ -76,30 +76,34 @@ python run.py        # full pipeline on the committed snapshots
 python fetch.py      # refresh snapshots from live APIs (Kalshi live; Polymarket needs an unrestricted IP)
 ```
 
+> The Gemini **free tier** has per-minute and daily request caps. A full run is
+> only ~8 LLM calls and the code backs off on rate limits, but re-running many
+> times in one day can hit the daily cap (calls are then skipped, not fatal).
+
 ## Example output
 
 ```
-Loaded 76 Polymarket + 40 Kalshi markets.
-Shortlisted 37 candidate pair(s) at cosine >= 0.55.
+Loaded 78 Polymarket + 40 Kalshi markets.
+Shortlisted 7 candidate pair(s) at cosine >= 0.75.
 Assumed fee/slippage per trade: 1%
 ------------------------------------------------------------------------------
 Polymarket : Will Jon Ossoff win the 2028 US Presidential Election?  (YES 0.04 / NO 0.96)
 Kalshi     : Who will win the next presidential election? - Jon Ossoff  (YES 0.06 / NO 0.94)
 Similarity : 0.799
-LLM verdict: EQUIVALENT (conf 0.92) -- both resolve YES iff Ossoff wins the 2028 presidential election.
+LLM verdict: EQUIVALENT (conf 1.00) -- both contracts ask if Jon Ossoff wins the 2028 US Presidential Election, so their YES outcomes are logically identical.
   >> ARBITRAGE: buy YES @Polymarket (0.043) + buy NO @Kalshi (0.94)
-     cost 0.983 (+fee -> 0.9928) | edge 0.0072 | sim profit $0.72 on $100 (0.72%)
+     cost 0.983 (+fee -> 0.9933) | edge 0.0067 | sim profit $0.67 on $100 (0.67%)
 ------------------------------------------------------------------------------
 Polymarket : Will Glenn Youngkin win the 2028 US Presidential Election?  (YES 0.01 / NO 0.99)
 Kalshi     : Who will win the next presidential election? - Glenn Youngkin  (YES 0.01 / NO 1.00)
 Similarity : 0.809
-LLM verdict: EQUIVALENT (conf 0.93) -- same candidate, same election.
-  -- no profitable arbitrage (prices already aligned)
+LLM verdict: EQUIVALENT (conf 1.00) -- same candidate, same election ("next" resolves to 2028 given today's date).
+  -- no profitable arbitrage
 ------------------------------------------------------------------------------
 Polymarket : Will Gavin Newsom win the 2028 Democratic presidential nomination?  (YES 0.23 / NO 0.77)
 Kalshi     : Who will win the next presidential election? - Gavin Newsom  (YES 0.14 / NO 0.87)
 Similarity : 0.821
-LLM verdict: UNRELATED (conf 0.96) -- winning the nomination is not the same as winning the presidency.
+LLM verdict: UNRELATED (conf 1.00) -- winning the party nomination is not the same event as winning the presidency.
   -- skipped (not the same event)
 ------------------------------------------------------------------------------
 ```

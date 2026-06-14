@@ -12,7 +12,7 @@ import time
 from dotenv import load_dotenv
 
 from config import (KALSHI_SNAPSHOT, POLYMARKET_SNAPSHOT, RESULTS_PATH,
-                    SIM_THRESHOLD, FEE)
+                    SIM_THRESHOLD, FEE, LLM_CALL_DELAY)
 from normalize import load_markets
 from match import candidate_pairs
 from arb_check import classify, require_key, GeminiUnavailable
@@ -41,9 +41,13 @@ def main() -> int:
     results = []
     arb_count = 0
     for pm, km, sim in pairs:
-        verdict = classify(pm.question, km.question)
+        try:
+            verdict = classify(pm.question, km.question)
+        except Exception as exc:  # one bad API call must not abort the whole run
+            verdict = {"relation": "error", "confidence": 0.0,
+                       "reasoning": f"{type(exc).__name__}: {exc}"[:160]}
         relation = verdict["relation"]
-        arb = find_arb(pm, km, relation) if relation != "unrelated" else None
+        arb = find_arb(pm, km, relation) if relation in ("equivalent", "complementary") else None
 
         print(f"Polymarket : {pm.question}  (YES {pm.yes_price:.2f} / NO {pm.no_price:.2f})")
         print(f"Kalshi     : {km.question}  (YES {km.yes_price:.2f} / NO {km.no_price:.2f})")
@@ -55,9 +59,12 @@ def main() -> int:
             print(f"     cost {arb['combined_cost']} (+fee -> {arb['cost_with_fee']}) | "
                   f"edge {arb['edge']:.4f} | sim profit ${arb['sim_profit']} on ${arb['stake']:.0f} "
                   f"({arb['sim_return_pct']}%)")
+        elif relation in ("equivalent", "complementary"):
+            print("  -- no profitable arbitrage")
+        elif relation == "error":
+            print(f"  -- error, skipped: {verdict['reasoning']}")
         else:
-            print("  -- no profitable arbitrage" if relation != "unrelated"
-                  else "  -- skipped (not the same event)")
+            print("  -- skipped (not the same event)")
         print("-" * 78)
 
         results.append({
@@ -67,7 +74,7 @@ def main() -> int:
             "llm": verdict,
             "arbitrage": arb,
         })
-        time.sleep(0.4)  # be gentle on the Gemini free-tier rate limit
+        time.sleep(LLM_CALL_DELAY)  # respect the Gemini free-tier rate limit
 
     with open(RESULTS_PATH, "w", encoding="utf-8") as f:
         json.dump(results, f, indent=2)
