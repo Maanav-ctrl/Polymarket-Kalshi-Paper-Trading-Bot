@@ -18,7 +18,7 @@ TOP_K = 2              # max Kalshi candidates considered per Polymarket market
 FEE = 0.01             # assumed per-trade fee + slippage (1%)
 STAKE = 100.0          # notional $ deployed per detected arbitrage
 
-# --- LLM logical-arb judge (Google Gemini, free tier) ---
-GEMINI_MODEL = "gemini-2.5-flash"
-GEMINI_API_KEY_ENV = "GEMINI_API_KEY"
-LLM_CALL_DELAY = 6.0   # seconds between calls to respect the free-tier rate limit
+# --- LLM logical-arb judge (OpenAI) ---
+OPENAI_MODEL = "gpt-4o-mini"
+OPENAI_API_KEY_ENV = "OPENAI_API_KEY"
+LLM_CALL_DELAY = 0.5   # seconds between calls (raise if you hit rate limits)

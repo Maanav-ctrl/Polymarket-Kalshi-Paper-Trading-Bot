@@ -4,7 +4,7 @@ Usage:
     python run.py                          # uses config defaults
     python run.py --threshold 0.82 --max-pairs 300   # tune a large scan
 
-Requires a GEMINI_API_KEY in a .env file (see .env.example).
+Requires an OPENAI_API_KEY in a .env file (see .env.example).
 """
 import argparse
 import json
@@ -17,7 +17,7 @@ from config import (KALSHI_SNAPSHOT, POLYMARKET_SNAPSHOT, RESULTS_PATH,
                     SIM_THRESHOLD, TOP_K, FEE, LLM_CALL_DELAY)
 from normalize import load_markets
 from match import candidate_pairs
-from arb_check import classify, require_key, GeminiUnavailable
+from arb_check import classify, require_key, LLMUnavailable
 from simulate import find_arb
 
 
@@ -38,7 +38,7 @@ def main() -> int:
     # Fail fast if the required LLM key is missing -- before embedding/matching.
     try:
         require_key()
-    except GeminiUnavailable as exc:
+    except LLMUnavailable as exc:
         print(f"ERROR: {exc}")
         return 1
 

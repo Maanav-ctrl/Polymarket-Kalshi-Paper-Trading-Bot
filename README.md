@@ -25,8 +25,8 @@ order.** The goal is a clean, end-to-end demonstration of the idea.
    (ONNX, no API key, runs offline).
 3. **Shortlist** — cosine similarity proposes candidate cross-venue pairs. This
    only *narrows the search*; similarity is **not** treated as equivalence.
-4. **LLM logical-arb check** — each candidate pair is sent to **Google Gemini**,
-   which classifies the relationship as `equivalent`, `complementary`, or
+4. **LLM logical-arb check** — each candidate pair is sent to an **LLM**
+   (OpenAI `gpt-4o-mini`), which classifies the relationship as `equivalent`, `complementary`, or
    `unrelated`. This step is **required** — see "Why the LLM is mandatory" below.
 5. **Simulate** — for confirmed equivalent/complementary pairs, compute the
    hedged two-leg trade. A hedge redeems for exactly \$1, so if the two legs cost
@@ -40,7 +40,7 @@ events. For example, "Taylor Swift & Travis Kelce marry in **New York**" and
 "…wedding occurs in **Rhode Island**" embed at ~0.88 cosine similarity but are
 mutually exclusive — trading them as equivalent would book a phantom arbitrage.
 Embedding similarity therefore only *shortlists*; the actual equivalence decision
-is made by the LLM. If `GEMINI_API_KEY` is missing the program **exits with an
+is made by the LLM. If `OPENAI_API_KEY` is missing the program **exits with an
 error rather than guessing** — quietly falling back to a similarity threshold
 would manufacture false arbs, which defeats the point.
 
@@ -66,7 +66,7 @@ events (e.g. the 2028 US presidential election, which both list per-candidate).
 pip install -r requirements.txt
 
 cp .env.example .env          # then add your key
-# Free Gemini key: https://aistudio.google.com/apikey
+# OpenAI API key: https://platform.openai.com/api-keys
 ```
 
 ## Run
@@ -76,9 +76,10 @@ python run.py        # full pipeline on the committed snapshots
 python fetch.py      # refresh snapshots from live APIs (Kalshi live; Polymarket needs an unrestricted IP)
 ```
 
-> The Gemini **free tier** has per-minute and daily request caps. A full run is
-> only ~8 LLM calls and the code backs off on rate limits, but re-running many
-> times in one day can hit the daily cap (calls are then skipped, not fatal).
+> The LLM step uses OpenAI `gpt-4o-mini` — a full demo run is only ~8 calls
+> (fractions of a cent). The code backs off on rate limits and skips a pair
+> rather than crashing if a call fails. Tune scan size/cost with
+> `--threshold`, `--top-k`, and `--max-pairs` (see `python run.py --help`).
 
 ## Example output
 
@@ -121,7 +122,7 @@ wording will vary from run to run.
 | `normalize.py` | common `Market` schema |
 | `embed.py` | local embeddings + cosine similarity (`vectorise`) |
 | `match.py` | shortlist candidate cross-venue pairs (`check similarity`) |
-| `arb_check.py` | Gemini logical-equivalence judgment (required) |
+| `arb_check.py` | LLM (OpenAI) logical-equivalence judgment (required) |
 | `simulate.py` | hedged-trade no-arbitrage math + simulated PnL |
 | `run.py` | orchestrates the whole pipeline |
 | `config.py` | thresholds, fee assumption, model names |

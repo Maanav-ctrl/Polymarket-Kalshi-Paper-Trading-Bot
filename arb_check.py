@@ -11,10 +11,10 @@ import json
 import time
 from datetime import date
 
-from google import genai
-from google.genai import errors as genai_errors
+import openai
+from openai import OpenAI
 
-from config import GEMINI_MODEL, GEMINI_API_KEY_ENV
+from config import OPENAI_MODEL, OPENAI_API_KEY_ENV
 
 PROMPT = """You audit two prediction-market contracts from different venues to \
 determine the logical relationship between their YES outcomes.
@@ -40,28 +40,31 @@ exactly. Different years, numeric thresholds, or named people => unrelated.
 Respond with ONLY a JSON object, no markdown:
 {{"relation": "equivalent|complementary|unrelated", "confidence": 0.0-1.0, "reasoning": "one short sentence"}}"""
 
+# transient errors worth retrying with backoff
+_RETRY = (openai.RateLimitError, openai.APIConnectionError, openai.InternalServerError)
 
-class GeminiUnavailable(RuntimeError):
+
+class LLMUnavailable(RuntimeError):
     """Raised when no API key is configured for the required LLM step."""
 
 
 _client = None
 
 
-def _get_client() -> genai.Client:
+def _get_client() -> OpenAI:
     global _client
-    key = os.environ.get(GEMINI_API_KEY_ENV)
+    key = os.environ.get(OPENAI_API_KEY_ENV)
     if not key:
-        raise GeminiUnavailable(
-            f"{GEMINI_API_KEY_ENV} is not set.\n"
+        raise LLMUnavailable(
+            f"{OPENAI_API_KEY_ENV} is not set.\n"
             "The logical-arbitrage check requires an LLM judgment and will not "
             "fall back to a heuristic (semantic similarity is not logical "
             "equivalence -- a fallback would invent false arbs).\n"
-            "Get a free key at https://aistudio.google.com/apikey and put it in a "
-            ".env file as GEMINI_API_KEY=..."
+            "Create a key at https://platform.openai.com/api-keys and put it in a "
+            ".env file as OPENAI_API_KEY=..."
         )
     if _client is None:
-        _client = genai.Client(api_key=key)
+        _client = OpenAI(api_key=key)
     return _client
 
 
@@ -71,16 +74,20 @@ def require_key() -> None:
 
 
 def _generate(prompt: str, max_retries: int = 5) -> str:
-    """Call Gemini, backing off on rate-limit (429 / RESOURCE_EXHAUSTED)."""
+    """Call the model, backing off on transient errors (rate limit / 5xx)."""
     client = _get_client()
     for attempt in range(max_retries):
         try:
-            resp = client.models.generate_content(model=GEMINI_MODEL, contents=prompt)
-            return (resp.text or "").strip()
-        except genai_errors.APIError as exc:
-            transient = getattr(exc, "code", None) == 429 or "RESOURCE_EXHAUSTED" in str(exc)
-            if transient and attempt < max_retries - 1:
-                time.sleep(8 * (attempt + 1))
+            resp = client.chat.completions.create(
+                model=OPENAI_MODEL,
+                messages=[{"role": "user", "content": prompt}],
+                temperature=0,
+                response_format={"type": "json_object"},
+            )
+            return (resp.choices[0].message.content or "").strip()
+        except _RETRY:
+            if attempt < max_retries - 1:
+                time.sleep(5 * (attempt + 1))
                 continue
             raise
     return ""
