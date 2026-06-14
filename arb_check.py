@@ -36,6 +36,9 @@ Classify the relationship between "A resolves YES" and "B resolves YES":
 
 Be strict. Only say equivalent/complementary when the resolution conditions match
 exactly. Different years, numeric thresholds, or named people => unrelated.
+Time windows must match exactly: different or merely overlapping windows (e.g.
+"in 2026" vs "before 2029", or "by June" vs "by December") => unrelated, because
+the event could resolve in one window but not the other.
 
 Respond with ONLY a JSON object, no markdown:
 {{"relation": "equivalent|complementary|unrelated", "confidence": 0.0-1.0, "reasoning": "one short sentence"}}"""

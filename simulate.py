@@ -6,7 +6,7 @@ profit. Nothing here places real orders -- it only computes what the trade would
 have been.
 """
 from normalize import Market
-from config import FEE, STAKE
+from config import FEE, STAKE, MAX_PLAUSIBLE_EDGE
 
 
 def find_arb(poly: Market, kalshi: Market, relation: str) -> dict | None:
@@ -45,6 +45,11 @@ def find_arb(poly: Market, kalshi: Market, relation: str) -> dict | None:
             }
 
     if best and best["edge"] > 0:
+        # A genuine risk-free cross-venue edge is small. A large one almost always
+        # means the LLM mislabeled the relationship (e.g. equivalent markets called
+        # complementary, so two cheap YES legs look like a "hedge") or the prices
+        # are stale. Flag those rather than reporting fake profit.
+        best["plausible"] = best["edge"] <= MAX_PLAUSIBLE_EDGE
         contracts = STAKE / best["cost_with_fee"]
         best["stake"] = STAKE
         best["sim_profit"] = round(contracts * best["edge"], 2)

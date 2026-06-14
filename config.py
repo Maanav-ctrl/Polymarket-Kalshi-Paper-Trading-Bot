@@ -17,8 +17,13 @@ TOP_K = 2              # max Kalshi candidates considered per Polymarket market
 # --- simulated trading ---
 FEE = 0.01             # assumed per-trade fee + slippage (1%)
 STAKE = 100.0          # notional $ deployed per detected arbitrage
+MAX_PLAUSIBLE_EDGE = 0.05  # reject "arbs" above this as misclassification/stale data
+                           # (truly equivalent markets are priced close, so a large
+                           #  cross-venue edge means they are not the same event)
 
 # --- LLM logical-arb judge (OpenAI) ---
-OPENAI_MODEL = "gpt-4o-mini"
+# gpt-4o-mini is too weak here -- it flips equivalent<->complementary. gpt-4o
+# handles the logic reliably and is still cheap at a few hundred calls.
+OPENAI_MODEL = "gpt-4o"
 OPENAI_API_KEY_ENV = "OPENAI_API_KEY"
 LLM_CALL_DELAY = 0.5   # seconds between calls (raise if you hit rate limits)

@@ -68,12 +68,15 @@ def main() -> int:
         print(f"Kalshi     : {km.question}  (YES {km.yes_price:.2f} / NO {km.no_price:.2f})")
         print(f"Similarity : {sim:.3f}")
         print(f"LLM verdict: {relation.upper()} (conf {verdict['confidence']:.2f}) -- {verdict['reasoning']}")
-        if arb:
+        if arb and arb["plausible"]:
             arb_count += 1
             print(f"  >> ARBITRAGE: {arb['leg1']} ({arb['price1']}) + {arb['leg2']} ({arb['price2']})")
             print(f"     cost {arb['combined_cost']} (+fee -> {arb['cost_with_fee']}) | "
                   f"edge {arb['edge']:.4f} | sim profit ${arb['sim_profit']} on ${arb['stake']:.0f} "
                   f"({arb['sim_return_pct']}%)")
+        elif arb and not arb["plausible"]:
+            print(f"  -- REJECTED: implausible edge {arb['edge']:.1%} "
+                  "(likely LLM misclassification or stale prices, not a real arb)")
         elif relation in ("equivalent", "complementary"):
             print("  -- no profitable arbitrage")
         elif relation == "error":
@@ -97,7 +100,8 @@ def main() -> int:
     # --- aggregate stats (the headline numbers) ---
     equivalent = sum(1 for r in results if r["llm"]["relation"] == "equivalent")
     complementary = sum(1 for r in results if r["llm"]["relation"] == "complementary")
-    arbs = [r["arbitrage"] for r in results if r["arbitrage"]]
+    arbs = [r["arbitrage"] for r in results if r["arbitrage"] and r["arbitrage"].get("plausible")]
+    rejected = sum(1 for r in results if r["arbitrage"] and not r["arbitrage"].get("plausible"))
     total_profit = sum(a["sim_profit"] for a in arbs)
     avg_edge = (sum(a["edge"] for a in arbs) / len(arbs)) if arbs else 0.0
 
@@ -108,6 +112,7 @@ def main() -> int:
     print(f"  Candidate pairs (LLM)  : {len(pairs)}")
     print(f"  Confirmed cross-listings: {equivalent} equivalent + {complementary} complementary")
     print(f"  Arbitrages found       : {len(arbs)}")
+    print(f"  Rejected (implausible) : {rejected}")
     print(f"  Avg edge / arb         : {avg_edge:.2%}")
     print(f"  Total simulated profit : ${total_profit:.2f} (at ${int(arbs[0]['stake']) if arbs else 100}/arb)")
     print(f"\nFull results written to {RESULTS_PATH.name}.")
