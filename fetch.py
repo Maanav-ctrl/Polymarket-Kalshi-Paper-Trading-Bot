@@ -55,6 +55,10 @@ def fetch_kalshi(topic_filter: bool = True, max_keep: int | None = 40) -> list[d
             if ev.get("category") in ("Sports", "Sports & Recreation"):
                 continue
             for m in ev.get("markets", []):
+                # skip Kalshi's auto-generated multi-leg parlay combos (KXMVE...):
+                # they are not single-event binary contracts we can arbitrage
+                if str(m.get("ticker", "")).startswith("KXMVE"):
+                    continue
                 try:
                     ya = float(m.get("yes_ask_dollars") or 0)
                     na = float(m.get("no_ask_dollars") or 0)

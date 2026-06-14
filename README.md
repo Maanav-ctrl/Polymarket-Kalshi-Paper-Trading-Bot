@@ -114,6 +114,29 @@ while equivalent-but-aligned markets (Youngkin) yield nothing and look-alikes
 (nomination vs. presidency) are correctly rejected. Exact prices and the LLM's
 wording will vary from run to run.
 
+## Full-scale run
+
+The committed snapshot above is a small, reproducible demo. A full run over the
+entire live universe (`python fetch.py --all` then
+`python run.py --threshold 0.78 --top-k 1`) produced:
+
+| Metric | Value |
+|--------|-------|
+| Markets scanned | **30,915** (1,060 Polymarket + 29,855 Kalshi) |
+| Candidate pairs sent to the LLM | 278 |
+| Confirmed cross-listings | 96 equivalent + 7 complementary |
+| Arbitrages detected | **23** (avg edge **1.8%**, ~$43 simulated on $100/leg) |
+| Rejected by the plausibility guard | 20 |
+
+The detected edges are small (0.2–4.2%) and span politics, crypto, AI, and
+international elections — e.g. GPT-6's release date, 2026 inflation, and a House
+primary all listed on both venues at slightly different prices. The full
+classified output of that run is saved in
+[`examples/full_scan_results.json`](examples/full_scan_results.json).
+
+These are top-of-book, paper figures: some sit on thin markets and would not all
+be capturable after depth and latency. The point is detection, not a P&L claim.
+
 ## Project layout
 
 | File | Role |
