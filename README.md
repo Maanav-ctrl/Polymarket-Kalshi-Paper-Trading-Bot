@@ -44,18 +44,21 @@ is made by the LLM. If `GEMINI_API_KEY` is missing the program **exits with an
 error rather than guessing** — quietly falling back to a similarity threshold
 would manufacture false arbs, which defeats the point.
 
-## Data & the Polymarket geo-block (read this)
+## Data (both venues are real, live-captured)
 
-- **Kalshi data is live and real.** `fetch.py` pulls open markets from Kalshi's
-  public API (no auth needed) and the committed `data/kalshi_markets.json` is a
-  real snapshot.
-- **Polymarket is geo-restricted.** Its Gamma API times out / refuses
-  connections from some regions (including Australia, where this was built).
-  `fetch.py` contains the correct, working Polymarket fetch code (it runs from an
-  unrestricted IP/VPN), but the committed `data/polymarket_markets.json` is a
-  **representative point-in-time snapshot** of the same real markets so the demo
-  is reproducible offline. See `data/_build_data.py` for exactly how it was
-  constructed. Pipeline logic is identical on live data.
+- **Kalshi** — pulled live from its public API (no auth required). See
+  `data/kalshi_markets.json`.
+- **Polymarket** — its Gamma API geo-blocks some regions; from Australia (where
+  this was built) it is fully unreachable — the connection *times out* regardless
+  of SSL settings, so it is a network-level block, not a certificate issue. The
+  snapshot was therefore captured **live through a VPN** with a non-blocked exit,
+  with TLS verification left **on** (no insecure bypass). See
+  `data/polymarket_markets.json`.
+
+Both snapshots hold the venues' **real prices at capture time** and are
+topic-filtered to politics / economics / crypto so they overlap on the same
+events (e.g. the 2028 US presidential election, which both list per-candidate).
+`fetch.py` is the script that captured them and refreshes from the live APIs.
 
 ## Setup
 
@@ -76,33 +79,35 @@ python fetch.py      # refresh snapshots from live APIs (Kalshi live; Polymarket
 ## Example output
 
 ```
-Loaded 8 Polymarket + 28 Kalshi markets.
-Shortlisted 19 candidate pair(s) at cosine >= 0.55.
+Loaded 76 Polymarket + 40 Kalshi markets.
+Shortlisted 37 candidate pair(s) at cosine >= 0.55.
 Assumed fee/slippage per trade: 1%
 ------------------------------------------------------------------------------
-Polymarket : Will Gavin Newsom win the 2028 US presidential election?  (YES 0.11 / NO 0.90)
+Polymarket : Will Jon Ossoff win the 2028 US Presidential Election?  (YES 0.04 / NO 0.96)
+Kalshi     : Who will win the next presidential election? - Jon Ossoff  (YES 0.06 / NO 0.94)
+Similarity : 0.799
+LLM verdict: EQUIVALENT (conf 0.92) -- both resolve YES iff Ossoff wins the 2028 presidential election.
+  >> ARBITRAGE: buy YES @Polymarket (0.043) + buy NO @Kalshi (0.94)
+     cost 0.983 (+fee -> 0.9928) | edge 0.0072 | sim profit $0.72 on $100 (0.72%)
+------------------------------------------------------------------------------
+Polymarket : Will Glenn Youngkin win the 2028 US Presidential Election?  (YES 0.01 / NO 0.99)
+Kalshi     : Who will win the next presidential election? - Glenn Youngkin  (YES 0.01 / NO 1.00)
+Similarity : 0.809
+LLM verdict: EQUIVALENT (conf 0.93) -- same candidate, same election.
+  -- no profitable arbitrage (prices already aligned)
+------------------------------------------------------------------------------
+Polymarket : Will Gavin Newsom win the 2028 Democratic presidential nomination?  (YES 0.23 / NO 0.77)
 Kalshi     : Who will win the next presidential election? - Gavin Newsom  (YES 0.14 / NO 0.87)
-Similarity : 0.847
-LLM verdict: EQUIVALENT (conf 0.95) -- both resolve YES iff Newsom wins the next presidential election.
-  >> ARBITRAGE: buy YES @Polymarket (0.11) + buy NO @Kalshi (0.87)
-     cost 0.98 (+fee -> 0.9898) | edge 0.0102 | sim profit $1.03 on $100 (1.03%)
-------------------------------------------------------------------------------
-Polymarket : Will the United States acquire Greenland during Trump's term?  (YES 0.16 / NO 0.85)
-Kalshi     : Will there be no U.S. acquisition of Greenland during Trump's term? - $0 / No Acquisition  (YES 0.81 / NO 0.21)
-Similarity : 0.877
-LLM verdict: COMPLEMENTARY (conf 0.93) -- Kalshi YES ("no acquisition") is the negation of Polymarket YES ("acquire").
-  >> ARBITRAGE: buy YES @Polymarket (0.16) + buy YES @Kalshi (0.81)
-     cost 0.97 (+fee -> 0.9797) | edge 0.0203 | sim profit $2.07 on $100 (2.07%)
-------------------------------------------------------------------------------
-Polymarket : Will US GDP growth in 2026 be above 3%?  (YES 0.28 / NO 0.73)
-Kalshi     : GDP growth in 2030? - 2.6% to 3.0%  (YES 0.12 / NO 0.88)
-Similarity : 0.845
-LLM verdict: UNRELATED (conf 0.97) -- different years and thresholds, so not the same event.
+Similarity : 0.821
+LLM verdict: UNRELATED (conf 0.96) -- winning the nomination is not the same as winning the presidency.
   -- skipped (not the same event)
 ------------------------------------------------------------------------------
 ```
 
-*(Exact prices/edges depend on the snapshot; numbers above are illustrative.)*
+Real captured prices; the small Ossoff edge is an actual cross-venue mispricing,
+while equivalent-but-aligned markets (Youngkin) yield nothing and look-alikes
+(nomination vs. presidency) are correctly rejected. Exact prices and the LLM's
+wording will vary from run to run.
 
 ## Project layout
 

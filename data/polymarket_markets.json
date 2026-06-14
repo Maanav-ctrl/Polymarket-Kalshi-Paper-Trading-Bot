@@ -1,66 +1,626 @@
 [
   {
     "venue": "polymarket",
-    "market_id": "newsom-2028",
-    "question": "Will Gavin Newsom win the 2028 US presidential election?",
-    "yes_price": 0.11,
+    "market_id": "will-the-fed-decrease-interest-rates-by-50-bps-after-the-june-2026-meeting",
+    "question": "Will the Fed decrease interest rates by 50+ bps after the June 2026 meeting?",
+    "yes_price": 0.0015,
+    "no_price": 0.9985,
+    "url": "https://polymarket.com/market/will-the-fed-decrease-interest-rates-by-50-bps-after-the-june-2026-meeting"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "will-there-be-no-change-in-fed-interest-rates-after-the-june-2026-meeting",
+    "question": "Will there be no change in Fed interest rates after the June 2026 meeting?",
+    "yes_price": 0.9945,
+    "no_price": 0.0055,
+    "url": "https://polymarket.com/market/will-there-be-no-change-in-fed-interest-rates-after-the-june-2026-meeting"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "will-the-fed-increase-interest-rates-by-25-bps-after-the-june-2026-meeting",
+    "question": "Will the Fed increase interest rates by 25 bps after the June 2026 meeting?",
+    "yes_price": 0.0015,
+    "no_price": 0.9985,
+    "url": "https://polymarket.com/market/will-the-fed-increase-interest-rates-by-25-bps-after-the-june-2026-meeting"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "will-the-fed-decrease-interest-rates-by-25-bps-after-the-june-2026-meeting",
+    "question": "Will the Fed decrease interest rates by 25 bps after the June 2026 meeting?",
+    "yes_price": 0.0025,
+    "no_price": 0.9975,
+    "url": "https://polymarket.com/market/will-the-fed-decrease-interest-rates-by-25-bps-after-the-june-2026-meeting"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "will-roberto-snchez-palomino-win-the-2026-peruvian-presidential-election",
+    "question": "Will Roberto S\u00e1nchez Palomino win the 2026 Peruvian presidential election?",
+    "yes_price": 0.008,
+    "no_price": 0.992,
+    "url": "https://polymarket.com/market/will-roberto-snchez-palomino-win-the-2026-peruvian-presidential-election"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "will-john-fetterman-win-the-2028-democratic-presidential-nomination-941",
+    "question": "Will John Fetterman win the 2028 Democratic presidential nomination?",
+    "yes_price": 0.0075,
+    "no_price": 0.9925,
+    "url": "https://polymarket.com/market/will-john-fetterman-win-the-2028-democratic-presidential-nomination-941"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "will-donald-trump-announce-that-the-united-states-blockade-of-the-strait-of-hormuz-has-been-lifted-by-june-30-2026-159-962-959",
+    "question": "Will Donald Trump announce that the United States blockade of the Strait of Hormuz has been lifted by June 30, 2026?",
+    "yes_price": 0.725,
+    "no_price": 0.275,
+    "url": "https://polymarket.com/market/will-donald-trump-announce-that-the-united-states-blockade-of-the-strait-of-hormuz-has-been-lifted-by-june-30-2026-159-962-959"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "will-person-a-win-the-2028-democratic-presidential-nomination",
+    "question": "Will Hunter Biden win the 2028 Democratic presidential nomination?",
+    "yes_price": 0.0125,
+    "no_price": 0.9875,
+    "url": "https://polymarket.com/market/will-person-a-win-the-2028-democratic-presidential-nomination"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "will-donald-trump-announce-that-the-united-states-blockade-of-the-strait-of-hormuz-has-been-lifted-by-june-15-2026",
+    "question": "Will Donald Trump announce that the United States blockade of the Strait of Hormuz has been lifted by June 15, 2026?",
+    "yes_price": 0.375,
+    "no_price": 0.625,
+    "url": "https://polymarket.com/market/will-donald-trump-announce-that-the-united-states-blockade-of-the-strait-of-hormuz-has-been-lifted-by-june-15-2026"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "will-rebecca-shepherd-win-the-2026-makerfield-by-election",
+    "question": "Will Rebecca Shepherd win the 2026 Makerfield by-election?",
+    "yes_price": 0.0125,
+    "no_price": 0.9875,
+    "url": "https://polymarket.com/market/will-rebecca-shepherd-win-the-2026-makerfield-by-election"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "will-glenn-youngkin-win-the-2028-republican-presidential-nomination",
+    "question": "Will Glenn Youngkin win the 2028 Republican presidential nomination?",
+    "yes_price": 0.0135,
+    "no_price": 0.9865,
+    "url": "https://polymarket.com/market/will-glenn-youngkin-win-the-2028-republican-presidential-nomination"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "will-donald-trump-announce-that-the-united-states-blockade-of-the-strait-of-hormuz-has-been-lifted-by-july-31-2026-495",
+    "question": "Will Donald Trump announce that the United States blockade of the Strait of Hormuz has been lifted by July 31, 2026?",
+    "yes_price": 0.805,
+    "no_price": 0.195,
+    "url": "https://polymarket.com/market/will-donald-trump-announce-that-the-united-states-blockade-of-the-strait-of-hormuz-has-been-lifted-by-july-31-2026-495"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "trump-announces-us-x-iran-ceasefire-over-by-june-15-20260607232556275-193",
+    "question": "Trump announces US x Iran ceasefire over by June 15?",
+    "yes_price": 0.015,
+    "no_price": 0.985,
+    "url": "https://polymarket.com/market/trump-announces-us-x-iran-ceasefire-over-by-june-15-20260607232556275-193"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "bitcoin-above-60k-on-june-14-2026",
+    "question": "Will the price of Bitcoin be above $60,000 on June 14?",
+    "yes_price": 0.9995,
+    "no_price": 0.0005,
+    "url": "https://polymarket.com/market/bitcoin-above-60k-on-june-14-2026"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "bitcoin-above-66k-on-june-15-2026",
+    "question": "Will the price of Bitcoin be above $66,000 on June 15?",
+    "yes_price": 0.125,
+    "no_price": 0.875,
+    "url": "https://polymarket.com/market/bitcoin-above-66k-on-june-15-2026"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "will-fujimori-win-the-2nd-round-of-the-2026-peru-presidential-election-by-0pt50pt6-20260609021542081",
+    "question": "Will Fujimori win the 2nd round of the 2026 Peru presidential election by 0.5-0.6%?",
+    "yes_price": 0.002,
+    "no_price": 0.998,
+    "url": "https://polymarket.com/market/will-fujimori-win-the-2nd-round-of-the-2026-peru-presidential-election-by-0pt50pt6-20260609021542081"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "will-james-fishback-be-the-republican-nominee-for-florida-governor",
+    "question": "Will James Fishback be the Republican nominee for Florida Governor?",
+    "yes_price": 0.055,
+    "no_price": 0.945,
+    "url": "https://polymarket.com/market/will-james-fishback-be-the-republican-nominee-for-florida-governor"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "bitcoin-above-74k-on-june-15-2026",
+    "question": "Will the price of Bitcoin be above $74,000 on June 15?",
+    "yes_price": 0.0015,
+    "no_price": 0.9985,
+    "url": "https://polymarket.com/market/bitcoin-above-74k-on-june-15-2026"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "bitcoin-above-54k-on-june-15-2026",
+    "question": "Will the price of Bitcoin be above $54,000 on June 15?",
+    "yes_price": 0.9995,
+    "no_price": 0.0005,
+    "url": "https://polymarket.com/market/bitcoin-above-54k-on-june-15-2026"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "will-glenn-youngkin-win-the-2028-us-presidential-election",
+    "question": "Will Glenn Youngkin win the 2028 US Presidential Election?",
+    "yes_price": 0.0075,
+    "no_price": 0.9925,
+    "url": "https://polymarket.com/market/will-glenn-youngkin-win-the-2028-us-presidential-election"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "will-bitcoin-dip-to-57pt5k-in-june-2026-623",
+    "question": "Will Bitcoin dip to $57,500 in June?",
+    "yes_price": 0.2125,
+    "no_price": 0.7875,
+    "url": "https://polymarket.com/market/will-bitcoin-dip-to-57pt5k-in-june-2026-623"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "will-the-price-of-bitcoin-be-between-60000-62000-on-june-14-2026",
+    "question": "Will the price of Bitcoin be between $60,000 and $62,000 on June 14?",
+    "yes_price": 0.006,
+    "no_price": 0.994,
+    "url": "https://polymarket.com/market/will-the-price-of-bitcoin-be-between-60000-62000-on-june-14-2026"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "will-bitcoin-reach-87pt5k-in-june-2026",
+    "question": "Will Bitcoin reach $87,500 in June?",
+    "yes_price": 0.0075,
+    "no_price": 0.9925,
+    "url": "https://polymarket.com/market/will-bitcoin-reach-87pt5k-in-june-2026"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "will-the-price-of-bitcoin-be-between-58000-60000-on-june-14-2026",
+    "question": "Will the price of Bitcoin be between $58,000 and $60,000 on June 14?",
+    "yes_price": 0.0015,
+    "no_price": 0.9985,
+    "url": "https://polymarket.com/market/will-the-price-of-bitcoin-be-between-58000-60000-on-june-14-2026"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "will-hillary-clinton-win-the-2028-democratic-presidential-nomination",
+    "question": "Will Hillary Clinton win the 2028 Democratic presidential nomination?",
+    "yes_price": 0.0075,
+    "no_price": 0.9925,
+    "url": "https://polymarket.com/market/will-hillary-clinton-win-the-2028-democratic-presidential-nomination"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "will-bitcoin-dip-to-50k-in-june-2026-212",
+    "question": "Will Bitcoin dip to $50,000 in June?",
+    "yes_price": 0.0365,
+    "no_price": 0.9635,
+    "url": "https://polymarket.com/market/will-bitcoin-dip-to-50k-in-june-2026-212"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "will-elon-musk-win-the-2028-us-presidential-election",
+    "question": "Will Elon Musk win the 2028 US Presidential Election?",
+    "yes_price": 0.0095,
+    "no_price": 0.9905,
+    "url": "https://polymarket.com/market/will-elon-musk-win-the-2028-us-presidential-election"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "will-bitcoin-reach-75k-in-june-2026",
+    "question": "Will Bitcoin reach $75,000 in June?",
+    "yes_price": 0.065,
+    "no_price": 0.935,
+    "url": "https://polymarket.com/market/will-bitcoin-reach-75k-in-june-2026"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "will-nikki-haley-win-the-2028-us-presidential-election",
+    "question": "Will Nikki Haley win the 2028 US Presidential Election?",
+    "yes_price": 0.0065,
+    "no_price": 0.9935,
+    "url": "https://polymarket.com/market/will-nikki-haley-win-the-2028-us-presidential-election"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "will-fujimori-win-the-2nd-round-of-the-2026-peru-presidential-election-by-0pt10pt2-20260609021542085",
+    "question": "Will Fujimori win the 2nd round of the 2026 Peru presidential election by 0.1-0.2%?",
+    "yes_price": 0.022,
+    "no_price": 0.978,
+    "url": "https://polymarket.com/market/will-fujimori-win-the-2nd-round-of-the-2026-peru-presidential-election-by-0pt10pt2-20260609021542085"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "will-bitcoin-reach-68k-june-8-14-2026",
+    "question": "Will Bitcoin reach $68,000 June 8-14?",
+    "yes_price": 0.015,
+    "no_price": 0.985,
+    "url": "https://polymarket.com/market/will-bitcoin-reach-68k-june-8-14-2026"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "bitcoin-above-68k-on-june-15-2026",
+    "question": "Will the price of Bitcoin be above $68,000 on June 15?",
+    "yes_price": 0.0255,
+    "no_price": 0.9745,
+    "url": "https://polymarket.com/market/bitcoin-above-68k-on-june-15-2026"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "will-1-fed-rate-cut-happen-in-2026",
+    "question": "Will 1 Fed rate cut happen in 2026?",
+    "yes_price": 0.145,
+    "no_price": 0.855,
+    "url": "https://polymarket.com/market/will-1-fed-rate-cut-happen-in-2026"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "will-10-fed-rate-cuts-happen-in-2026",
+    "question": "Will 10 Fed rate cuts happen in 2026?",
+    "yes_price": 0.0025,
+    "no_price": 0.9975,
+    "url": "https://polymarket.com/market/will-10-fed-rate-cuts-happen-in-2026"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "will-matt-gaetz-win-the-2028-republican-presidential-nomination",
+    "question": "Will Matt Gaetz win the 2028 Republican presidential nomination?",
+    "yes_price": 0.0075,
+    "no_price": 0.9925,
+    "url": "https://polymarket.com/market/will-matt-gaetz-win-the-2028-republican-presidential-nomination"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "will-trump-speak-to-ahmed-al-sharaa-in-june",
+    "question": "Will Trump speak to Ahmed al-Sharaa in June?",
+    "yes_price": 0.625,
+    "no_price": 0.375,
+    "url": "https://polymarket.com/market/will-trump-speak-to-ahmed-al-sharaa-in-june"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "will-james-talarico-win-the-2028-us-presidential-election",
+    "question": "Will James Talarico win the 2028 US Presidential Election?",
+    "yes_price": 0.0085,
+    "no_price": 0.9915,
+    "url": "https://polymarket.com/market/will-james-talarico-win-the-2028-us-presidential-election"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "will-ivanka-trump-win-the-2028-us-presidential-election",
+    "question": "Will Ivanka Trump win the 2028 US Presidential Election?",
+    "yes_price": 0.0075,
+    "no_price": 0.9925,
+    "url": "https://polymarket.com/market/will-ivanka-trump-win-the-2028-us-presidential-election"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "will-franois-bayrou-win-the-2027-french-presidential-election",
+    "question": "Will Fran\u00e7ois Bayrou win the 2027 French presidential election?",
+    "yes_price": 0.0065,
+    "no_price": 0.9935,
+    "url": "https://polymarket.com/market/will-franois-bayrou-win-the-2027-french-presidential-election"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "ethereum-above-1800-on-june-14-2026",
+    "question": "Will the price of Ethereum be above $1,800 on June 14?",
+    "yes_price": 0.008,
+    "no_price": 0.992,
+    "url": "https://polymarket.com/market/ethereum-above-1800-on-june-14-2026"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "will-mrbeast-win-the-2028-democratic-presidential-nomination",
+    "question": "Will MrBeast win the 2028 Democratic presidential nomination?",
+    "yes_price": 0.0075,
+    "no_price": 0.9925,
+    "url": "https://polymarket.com/market/will-mrbeast-win-the-2028-democratic-presidential-nomination"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "will-gavin-newsom-win-the-2028-democratic-presidential-nomination-568",
+    "question": "Will Gavin Newsom win the 2028 Democratic presidential nomination?",
+    "yes_price": 0.2325,
+    "no_price": 0.7675,
+    "url": "https://polymarket.com/market/will-gavin-newsom-win-the-2028-democratic-presidential-nomination-568"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "trump-out-as-president-before-2027",
+    "question": "Trump out as President before 2027?",
+    "yes_price": 0.095,
+    "no_price": 0.905,
+    "url": "https://polymarket.com/market/trump-out-as-president-before-2027"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "no-change-in-bank-of-japans-interest-rates-after-the-june-2026-meeting",
+    "question": "No change in Bank of Japan's interest rates after the June 2026 meeting?",
+    "yes_price": 0.0085,
+    "no_price": 0.9915,
+    "url": "https://polymarket.com/market/no-change-in-bank-of-japans-interest-rates-after-the-june-2026-meeting"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "will-xavier-becerra-win-the-california-governor-election-in-2026",
+    "question": "Will Xavier Becerra win the California Governor Election in 2026?",
+    "yes_price": 0.8875,
+    "no_price": 0.1125,
+    "url": "https://polymarket.com/market/will-xavier-becerra-win-the-california-governor-election-in-2026"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "ethereum-above-2100-on-june-15-2026",
+    "question": "Will the price of Ethereum be above $2,100 on June 15?",
+    "yes_price": 0.0005,
+    "no_price": 0.9995,
+    "url": "https://polymarket.com/market/ethereum-above-2100-on-june-15-2026"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "will-the-us-acquire-any-part-of-greenland-in-2026",
+    "question": "Will the US acquire part of Greenland in 2026?",
+    "yes_price": 0.125,
+    "no_price": 0.875,
+    "url": "https://polymarket.com/market/will-the-us-acquire-any-part-of-greenland-in-2026"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "will-jackson-lahmeyer-be-the-republican-nominee-for-ok-01",
+    "question": "Will Jackson Lahmeyer be the Republican nominee for OK-01?",
+    "yes_price": 0.56,
+    "no_price": 0.44,
+    "url": "https://polymarket.com/market/will-jackson-lahmeyer-be-the-republican-nominee-for-ok-01"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "will-franois-hollande-win-the-2027-french-presidential-election",
+    "question": "Will Fran\u00e7ois Hollande win the 2027 French presidential election?",
+    "yes_price": 0.0315,
+    "no_price": 0.9685,
+    "url": "https://polymarket.com/market/will-franois-hollande-win-the-2027-french-presidential-election"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "will-ethereum-reach-2200-in-june-2026",
+    "question": "Will Ethereum reach $2,200 in June?",
+    "yes_price": 0.023,
+    "no_price": 0.977,
+    "url": "https://polymarket.com/market/will-ethereum-reach-2200-in-june-2026"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "fed-rate-hike-by-june-2026-meeting",
+    "question": "Fed Rate Hike by June 2026 Meeting?",
+    "yes_price": 0.0065,
+    "no_price": 0.9935,
+    "url": "https://polymarket.com/market/fed-rate-hike-by-june-2026-meeting"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "will-the-fed-pausepausecut-in-the-next-three-decisions-maraprjun",
+    "question": "Will the Fed Pause-Pause-Cut in the next three decisions (Mar-Apr-Jun)?",
+    "yes_price": 0.0015,
+    "no_price": 0.9985,
+    "url": "https://polymarket.com/market/will-the-fed-pausepausecut-in-the-next-three-decisions-maraprjun"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "will-steve-hilton-win-the-california-governor-election-in-2026",
+    "question": "Will Steve Hilton win the California Governor Election in 2026?",
+    "yes_price": 0.079,
+    "no_price": 0.921,
+    "url": "https://polymarket.com/market/will-steve-hilton-win-the-california-governor-election-in-2026"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "will-donald-trump-publicly-insult-someone-on-june-14-2026",
+    "question": "Will Donald Trump publicly insult someone on June 14, 2026?",
+    "yes_price": 0.995,
+    "no_price": 0.005,
+    "url": "https://polymarket.com/market/will-donald-trump-publicly-insult-someone-on-june-14-2026"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "will-clmence-guett-win-the-2027-french-presidential-election",
+    "question": "Will Cl\u00e9mence Guett\u00e9 win the 2027 French presidential election?",
+    "yes_price": 0.0055,
+    "no_price": 0.9945,
+    "url": "https://polymarket.com/market/will-clmence-guett-win-the-2027-french-presidential-election"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "ethereum-above-1400-on-june-14-2026",
+    "question": "Will the price of Ethereum be above $1,400 on June 14?",
+    "yes_price": 0.9995,
+    "no_price": 0.0005,
+    "url": "https://polymarket.com/market/ethereum-above-1400-on-june-14-2026"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "will-jon-ossoff-win-the-2028-us-presidential-election",
+    "question": "Will Jon Ossoff win the 2028 US Presidential Election?",
+    "yes_price": 0.0435,
+    "no_price": 0.9565,
+    "url": "https://polymarket.com/market/will-jon-ossoff-win-the-2028-us-presidential-election"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "von-der-leyen-out-as-european-commission-president-in-2026",
+    "question": "Von der Leyen out as European Commission President in 2026?",
+    "yes_price": 0.1,
     "no_price": 0.9,
-    "url": "https://polymarket.com/event/2028-presidential-election"
+    "url": "https://polymarket.com/market/von-der-leyen-out-as-european-commission-president-in-2026"
   },
   {
     "venue": "polymarket",
-    "market_id": "ossoff-2028",
-    "question": "Will Jon Ossoff win the 2028 US presidential election?",
-    "yes_price": 0.07,
-    "no_price": 0.94,
-    "url": "https://polymarket.com/event/2028-presidential-election"
+    "market_id": "will-trump-and-putin-meet-next-in-another-european-country-954-837-364",
+    "question": "Will Trump and Putin meet next in another EU country?",
+    "yes_price": 0.002,
+    "no_price": 0.998,
+    "url": "https://polymarket.com/market/will-trump-and-putin-meet-next-in-another-european-country-954-837-364"
   },
   {
     "venue": "polymarket",
-    "market_id": "tucker-2028",
-    "question": "Will Tucker Carlson win the 2028 US presidential election?",
-    "yes_price": 0.03,
-    "no_price": 0.98,
-    "url": "https://polymarket.com/event/2028-presidential-election"
+    "market_id": "will-robert-f-kennedy-jr-win-the-2028-republican-presidential-nomination",
+    "question": "Will Robert F. Kennedy Jr. win the 2028 Republican presidential nomination?",
+    "yes_price": 0.0085,
+    "no_price": 0.9915,
+    "url": "https://polymarket.com/market/will-robert-f-kennedy-jr-win-the-2028-republican-presidential-nomination"
   },
   {
     "venue": "polymarket",
-    "market_id": "greenland-acquire",
-    "question": "Will the United States acquire Greenland during Trump's term?",
-    "yes_price": 0.16,
-    "no_price": 0.85,
-    "url": "https://polymarket.com/event/us-acquire-greenland"
+    "market_id": "will-the-democratic-party-win-the-popular-vote-in-the-2026-us-house-of-representatives-midterm-elections-by-between-0-and-2-487",
+    "question": "Will the Democratic Party win the popular vote in the 2026 U.S. House of Representatives midterm elections by between 0% and 2%?",
+    "yes_price": 0.042,
+    "no_price": 0.958,
+    "url": "https://polymarket.com/market/will-the-democratic-party-win-the-popular-vote-in-the-2026-us-house-of-representatives-midterm-elections-by-between-0-and-2-487"
   },
   {
     "venue": "polymarket",
-    "market_id": "ag-blanche",
-    "question": "Will Todd Blanche be Trump's next Attorney General?",
-    "yes_price": 0.62,
-    "no_price": 0.4,
-    "url": "https://polymarket.com/event/trump-next-attorney-general"
+    "market_id": "will-wes-moore-win-the-2028-democratic-presidential-nomination-714",
+    "question": "Will Wes Moore win the 2028 Democratic presidential nomination?",
+    "yes_price": 0.0145,
+    "no_price": 0.9855,
+    "url": "https://polymarket.com/market/will-wes-moore-win-the-2028-democratic-presidential-nomination-714"
   },
   {
     "venue": "polymarket",
-    "market_id": "tswift-wedding-ny",
-    "question": "Will Taylor Swift and Travis Kelce get married in New York?",
-    "yes_price": 0.66,
-    "no_price": 0.35,
-    "url": "https://polymarket.com/event/taylor-swift-wedding-location"
+    "market_id": "bitcoin-above-54k-on-june-16-2026",
+    "question": "Will the price of Bitcoin be above $54,000 on June 16?",
+    "yes_price": 0.996,
+    "no_price": 0.004,
+    "url": "https://polymarket.com/market/bitcoin-above-54k-on-june-16-2026"
   },
   {
     "venue": "polymarket",
-    "market_id": "gdp-2026-above-3",
-    "question": "Will US GDP growth in 2026 be above 3%?",
-    "yes_price": 0.28,
-    "no_price": 0.73,
-    "url": "https://polymarket.com/event/us-gdp-growth-2026"
+    "market_id": "will-jon-ossoff-win-the-2028-democratic-presidential-nomination-885",
+    "question": "Will Jon Ossoff win the 2028 Democratic presidential nomination?",
+    "yes_price": 0.0825,
+    "no_price": 0.9175,
+    "url": "https://polymarket.com/market/will-jon-ossoff-win-the-2028-democratic-presidential-nomination-885"
   },
   {
     "venue": "polymarket",
-    "market_id": "elon-mars-2099",
-    "question": "Will Elon Musk travel to Mars before 2099?",
-    "yes_price": 0.15,
-    "no_price": 0.86,
-    "url": "https://polymarket.com/event/elon-musk-mars"
+    "market_id": "will-fujimori-win-the-2nd-round-of-the-2026-peru-presidential-election-by-1-20260609021542076",
+    "question": "Will Fujimori win the 2nd round of the 2026 Peru presidential election by 1%+?",
+    "yes_price": 0.0005,
+    "no_price": 0.9995,
+    "url": "https://polymarket.com/market/will-fujimori-win-the-2nd-round-of-the-2026-peru-presidential-election-by-1-20260609021542076"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "will-bitcoin-reach-72k-june-8-14-2026",
+    "question": "Will Bitcoin reach $72,000 June 8-14?",
+    "yes_price": 0.0005,
+    "no_price": 0.9995,
+    "url": "https://polymarket.com/market/will-bitcoin-reach-72k-june-8-14-2026"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "will-matt-mahan-win-the-california-governor-election-in-2026",
+    "question": "Will Matt Mahan win the California Governor Election in 2026?",
+    "yes_price": 0.0015,
+    "no_price": 0.9985,
+    "url": "https://polymarket.com/market/will-matt-mahan-win-the-california-governor-election-in-2026"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "will-corey-booker-win-the-2028-democratic-presidential-nomination-125",
+    "question": "Will Cory Booker win the 2028 Democratic presidential nomination?",
+    "yes_price": 0.0095,
+    "no_price": 0.9905,
+    "url": "https://polymarket.com/market/will-corey-booker-win-the-2028-democratic-presidential-nomination-125"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "bitcoin-above-58k-on-june-17-2026",
+    "question": "Will the price of Bitcoin be above $58,000 on June 17?",
+    "yes_price": 0.9785,
+    "no_price": 0.0215,
+    "url": "https://polymarket.com/market/bitcoin-above-58k-on-june-17-2026"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "kevin-warsh-cuts-rates-at-first-fed-meeting",
+    "question": "Kevin Warsh cuts rates at first Fed meeting?",
+    "yes_price": 0.004,
+    "no_price": 0.996,
+    "url": "https://polymarket.com/market/kevin-warsh-cuts-rates-at-first-fed-meeting"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "will-mike-collins-be-the-republican-nominee-for-senate-in-georgia",
+    "question": "Will Mike Collins be the Republican nominee for Senate in Georgia?",
+    "yes_price": 0.9545,
+    "no_price": 0.0455,
+    "url": "https://polymarket.com/market/will-mike-collins-be-the-republican-nominee-for-senate-in-georgia"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "will-snchez-win-the-2nd-round-of-the-2026-peru-presidential-election-by-04",
+    "question": "Will S\u00e1nchez win the 2nd round of the 2026 Peru presidential election by 0-4%?",
+    "yes_price": 0.0085,
+    "no_price": 0.9915,
+    "url": "https://polymarket.com/market/will-snchez-win-the-2nd-round-of-the-2026-peru-presidential-election-by-04"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "will-ciro-gomes-win-the-2026-cear-gubernatorial-election",
+    "question": "Will Ciro Gomes win the 2026 Cear\u00e1 gubernatorial election?",
+    "yes_price": 0.755,
+    "no_price": 0.245,
+    "url": "https://polymarket.com/market/will-ciro-gomes-win-the-2026-cear-gubernatorial-election"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "will-bitcoin-reach-120000-by-december-31-2026-625-425-562",
+    "question": "Will Bitcoin reach $120,000 by December 31, 2026?",
+    "yes_price": 0.095,
+    "no_price": 0.905,
+    "url": "https://polymarket.com/market/will-bitcoin-reach-120000-by-december-31-2026-625-425-562"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "bitcoin-above-68k-on-june-17-2026",
+    "question": "Will the price of Bitcoin be above $68,000 on June 17?",
+    "yes_price": 0.065,
+    "no_price": 0.935,
+    "url": "https://polymarket.com/market/bitcoin-above-68k-on-june-17-2026"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "will-stephen-smith-win-the-2028-us-presidential-election",
+    "question": "Will Stephen Smith win the 2028 US Presidential Election?",
+    "yes_price": 0.0085,
+    "no_price": 0.9915,
+    "url": "https://polymarket.com/market/will-stephen-smith-win-the-2028-us-presidential-election"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "will-the-jne-certify-results-of-the-second-round-of-the-2026-peruvian-presidential-elections-by-july-15-20260608233701772",
+    "question": "Will the JNE certify results of the second round of the 2026 Peruvian presidential elections by July 15?",
+    "yes_price": 0.495,
+    "no_price": 0.505,
+    "url": "https://polymarket.com/market/will-the-jne-certify-results-of-the-second-round-of-the-2026-peruvian-presidential-elections-by-july-15-20260608233701772"
+  },
+  {
+    "venue": "polymarket",
+    "market_id": "will-ethereum-reach-2800-in-june-2026",
+    "question": "Will Ethereum reach $2,800 in June?",
+    "yes_price": 0.0025,
+    "no_price": 0.9975,
+    "url": "https://polymarket.com/market/will-ethereum-reach-2800-in-june-2026"
   }
 ]

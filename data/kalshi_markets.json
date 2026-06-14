@@ -1,47 +1,18 @@
 [
   {
     "venue": "kalshi",
-    "market_id": "KXSWIFTKELCEWEDDINGLOCATION-30-NEW",
-    "question": "Where will Taylor Swift and Travis Kelce's Wedding occur? - New York",
-    "yes_price": 0.68,
-    "no_price": 0.34,
-    "category": "Entertainment",
-    "url": "https://kalshi.com/markets/KXSWIFTKELCEWEDDINGLOCATION"
-  },
-  {
-    "venue": "kalshi",
     "market_id": "KXPRESPERSON-28-MKEL",
     "question": "Who will win the next presidential election? - Mark Kelly",
     "yes_price": 0.03,
     "no_price": 0.973,
-    "category": "Elections",
     "url": "https://kalshi.com/markets/KXPRESPERSON"
-  },
-  {
-    "venue": "kalshi",
-    "market_id": "KXPRESPERSON-28-TWAL",
-    "question": "Who will win the next presidential election? - Tim Walz",
-    "yes_price": 0.001,
-    "no_price": 1,
-    "category": "Elections",
-    "url": "https://kalshi.com/markets/KXPRESPERSON"
-  },
-  {
-    "venue": "kalshi",
-    "market_id": "KXSWIFTKELCEWEDDINGLOCATION-30-RHO",
-    "question": "Where will Taylor Swift and Travis Kelce's Wedding occur? - Rhode Island",
-    "yes_price": 0.42,
-    "no_price": 0.63,
-    "category": "Entertainment",
-    "url": "https://kalshi.com/markets/KXSWIFTKELCEWEDDINGLOCATION"
   },
   {
     "venue": "kalshi",
     "market_id": "KXPRESPERSON-28-JOSS",
     "question": "Who will win the next presidential election? - Jon Ossoff",
-    "yes_price": 0.064,
+    "yes_price": 0.063,
     "no_price": 0.94,
-    "category": "Elections",
     "url": "https://kalshi.com/markets/KXPRESPERSON"
   },
   {
@@ -49,27 +20,16 @@
     "market_id": "KXGREENLANDPRICE-29JAN21-NOACQ",
     "question": "Will there be no U.S. acquisition of Greenland during Trump's term? - $0 / No Acquisition",
     "yes_price": 0.81,
-    "no_price": 0.21,
-    "category": "Politics",
+    "no_price": 0.2,
     "url": "https://kalshi.com/markets/KXGREENLANDPRICE"
   },
   {
     "venue": "kalshi",
     "market_id": "KXPERSONPRESFUENTES-45",
     "question": "Will  become President of the United States before 2045? - Before 2045",
-    "yes_price": 0.26,
-    "no_price": 0.83,
-    "category": "Elections",
+    "yes_price": 0.25,
+    "no_price": 0.82,
     "url": "https://kalshi.com/markets/KXPERSONPRESFUENTES"
-  },
-  {
-    "venue": "kalshi",
-    "market_id": "KXPRESPERSON-28-JTAL",
-    "question": "Who will win the next presidential election? - James Talarico",
-    "yes_price": 0.01,
-    "no_price": 1,
-    "category": "Elections",
-    "url": "https://kalshi.com/markets/KXPRESPERSON"
   },
   {
     "venue": "kalshi",
@@ -77,7 +37,6 @@
     "question": "Who will win the next presidential election? - Tucker Carlson",
     "yes_price": 0.02,
     "no_price": 0.981,
-    "category": "Elections",
     "url": "https://kalshi.com/markets/KXPRESPERSON"
   },
   {
@@ -86,7 +45,6 @@
     "question": "Will the U.S. pay between $1 billion and $9 billion for Greenland during Trump's term? - $1 billion to $9 billion",
     "yes_price": 0.025,
     "no_price": 0.982,
-    "category": "Politics",
     "url": "https://kalshi.com/markets/KXGREENLANDPRICE"
   },
   {
@@ -95,7 +53,6 @@
     "question": "Who will win the next presidential election? - Gavin Newsom",
     "yes_price": 0.14,
     "no_price": 0.87,
-    "category": "Elections",
     "url": "https://kalshi.com/markets/KXPRESPERSON"
   },
   {
@@ -104,7 +61,6 @@
     "question": "Who will be Trump's next Director of National Intelligence? - Michael Ellis",
     "yes_price": 0.008,
     "no_price": 0.993,
-    "category": "Politics",
     "url": "https://kalshi.com/markets/KXNEXTODNI"
   },
   {
@@ -113,7 +69,6 @@
     "question": "Who will be Trump's next Director of National Intelligence? - John Ratcliffe",
     "yes_price": 0.006,
     "no_price": 0.995,
-    "category": "Politics",
     "url": "https://kalshi.com/markets/KXNEXTODNI"
   },
   {
@@ -122,7 +77,6 @@
     "question": "Who will win the next presidential election? - Glenn Youngkin",
     "yes_price": 0.006,
     "no_price": 0.996,
-    "category": "Elections",
     "url": "https://kalshi.com/markets/KXPRESPERSON"
   },
   {
@@ -130,8 +84,7 @@
     "market_id": "KXELONMARS-99",
     "question": "Will Elon Musk visit Mars before Aug 1, 2099? - Mars",
     "yes_price": 0.14,
-    "no_price": 0.89,
-    "category": "World",
+    "no_price": 0.88,
     "url": "https://kalshi.com/markets/KXELONMARS"
   },
   {
@@ -140,7 +93,6 @@
     "question": "GDP growth in 2030? - 2.6% to 3.0%",
     "yes_price": 0.13,
     "no_price": 0.88,
-    "category": "Economics",
     "url": "https://kalshi.com/markets/KXGDPYEAR"
   },
   {
@@ -148,8 +100,7 @@
     "market_id": "KXPRESPERSON-28-TMAS",
     "question": "Who will win the next presidential election? - Thomas Massie",
     "yes_price": 0.01,
-    "no_price": 1,
-    "category": "Elections",
+    "no_price": 1.0,
     "url": "https://kalshi.com/markets/KXPRESPERSON"
   },
   {
@@ -158,7 +109,6 @@
     "question": "Who will be Trump's next Director of National Intelligence? - Devin Nunes",
     "yes_price": 0.004,
     "no_price": 0.997,
-    "category": "Politics",
     "url": "https://kalshi.com/markets/KXNEXTODNI"
   },
   {
@@ -167,8 +117,23 @@
     "question": "Who will be Trump's next Attorney General? - Mike Lee",
     "yes_price": 0.005,
     "no_price": 0.999,
-    "category": "Politics",
     "url": "https://kalshi.com/markets/KXNEXTAG"
+  },
+  {
+    "venue": "kalshi",
+    "market_id": "KXPRESPERSON-28-JTAL",
+    "question": "Who will win the next presidential election? - James Talarico",
+    "yes_price": 0.01,
+    "no_price": 1.0,
+    "url": "https://kalshi.com/markets/KXPRESPERSON"
+  },
+  {
+    "venue": "kalshi",
+    "market_id": "KXNEXTODNI-29-ALUK",
+    "question": "Who will be Trump's next Director of National Intelligence? - Aaron Lukas",
+    "yes_price": 0.041,
+    "no_price": 0.968,
+    "url": "https://kalshi.com/markets/KXNEXTODNI"
   },
   {
     "venue": "kalshi",
@@ -176,26 +141,7 @@
     "question": "Who will be Trump's next Attorney General? - Andrew Bailey",
     "yes_price": 0.008,
     "no_price": 0.993,
-    "category": "Politics",
     "url": "https://kalshi.com/markets/KXNEXTAG"
-  },
-  {
-    "venue": "kalshi",
-    "market_id": "KXUSAEXPANDTERRITORY-26JUL01",
-    "question": "Will the United States acquire any territory not under its sovereignty (as of Issuance) before Jul 1, 2026? - Before Jul 2026",
-    "yes_price": 0.01,
-    "no_price": 0.993,
-    "category": "Politics",
-    "url": "https://kalshi.com/markets/KXUSAEXPANDTERRITORY"
-  },
-  {
-    "venue": "kalshi",
-    "market_id": "KXNEXTODNI-29-ALUK",
-    "question": "Who will be Trump's next Director of National Intelligence? - Aaron Lukas",
-    "yes_price": 0.039,
-    "no_price": 0.969,
-    "category": "Politics",
-    "url": "https://kalshi.com/markets/KXNEXTODNI"
   },
   {
     "venue": "kalshi",
@@ -203,25 +149,22 @@
     "question": "Who will be Trump's next Director of National Intelligence? - Bill Pulte",
     "yes_price": 0.007,
     "no_price": 0.994,
-    "category": "Politics",
     "url": "https://kalshi.com/markets/KXNEXTODNI"
   },
   {
     "venue": "kalshi",
-    "market_id": "KXSWIFTKELCEWEDDINGLOCATION-30-PEN",
-    "question": "Where will Taylor Swift and Travis Kelce's Wedding occur? - Pennsylvania",
-    "yes_price": 0.05,
-    "no_price": 0.97,
-    "category": "Entertainment",
-    "url": "https://kalshi.com/markets/KXSWIFTKELCEWEDDINGLOCATION"
+    "market_id": "KXNEXTODNI-29-JC",
+    "question": "Who will be Trump's next Director of National Intelligence? - Jay Clayton",
+    "yes_price": 0.935,
+    "no_price": 0.073,
+    "url": "https://kalshi.com/markets/KXNEXTODNI"
   },
   {
     "venue": "kalshi",
     "market_id": "KXNEXTAG-29-TBLA",
     "question": "Who will be Trump's next Attorney General? - Todd Blanche",
-    "yes_price": 0.61,
-    "no_price": 0.4,
-    "category": "Politics",
+    "yes_price": 0.62,
+    "no_price": 0.39,
     "url": "https://kalshi.com/markets/KXNEXTAG"
   },
   {
@@ -230,25 +173,150 @@
     "question": "Who will be Trump's next Attorney General? - Ted Cruz",
     "yes_price": 0.005,
     "no_price": 0.998,
-    "category": "Politics",
     "url": "https://kalshi.com/markets/KXNEXTAG"
   },
   {
     "venue": "kalshi",
-    "market_id": "KXUSAEXPANDTERRITORY-27JAN01",
-    "question": "Will the United States acquire any territory not under its sovereignty (as of Issuance) before Jan 1, 2027? - Before Jan 2027",
-    "yes_price": 0.08,
-    "no_price": 0.928,
-    "category": "Politics",
-    "url": "https://kalshi.com/markets/KXUSAEXPANDTERRITORY"
+    "market_id": "KXPRESPERSON-28-MRUB",
+    "question": "Who will win the next presidential election? - Marco Rubio",
+    "yes_price": 0.18,
+    "no_price": 0.83,
+    "url": "https://kalshi.com/markets/KXPRESPERSON"
   },
   {
     "venue": "kalshi",
-    "market_id": "KXNEXTODNI-29-JC",
-    "question": "Who will be Trump's next Director of National Intelligence? - Jay Clayton",
-    "yes_price": 0.928,
-    "no_price": 0.075,
-    "category": "Politics",
+    "market_id": "KXNEXTODNI-29-DHAR",
+    "question": "Who will be Trump's next Director of National Intelligence? - Derek Harvey",
+    "yes_price": 0.005,
+    "no_price": 0.996,
     "url": "https://kalshi.com/markets/KXNEXTODNI"
+  },
+  {
+    "venue": "kalshi",
+    "market_id": "KXGDPYEAR-30-T0.1",
+    "question": "GDP growth in 2030? - 0.0% or Below",
+    "yes_price": 0.11,
+    "no_price": 0.9,
+    "url": "https://kalshi.com/markets/KXGDPYEAR"
+  },
+  {
+    "venue": "kalshi",
+    "market_id": "KXNEXTODNI-29-CSTE",
+    "question": "Who will be Trump's next Director of National Intelligence? - Chris Stewart",
+    "yes_price": 0.004,
+    "no_price": 0.997,
+    "url": "https://kalshi.com/markets/KXNEXTODNI"
+  },
+  {
+    "venue": "kalshi",
+    "market_id": "KXNEXTODNI-29-SPER",
+    "question": "Who will be Trump's next Director of National Intelligence? - Scott Perry",
+    "yes_price": 0.003,
+    "no_price": 0.998,
+    "url": "https://kalshi.com/markets/KXNEXTODNI"
+  },
+  {
+    "venue": "kalshi",
+    "market_id": "KXNEXTAG-29-LZEL",
+    "question": "Who will be Trump's next Attorney General? - Lee Zeldin",
+    "yes_price": 0.12,
+    "no_price": 0.89,
+    "url": "https://kalshi.com/markets/KXNEXTAG"
+  },
+  {
+    "venue": "kalshi",
+    "market_id": "KXPRESPERSON-28-JVAN",
+    "question": "Who will win the next presidential election? - J.D. Vance",
+    "yes_price": 0.16,
+    "no_price": 0.85,
+    "url": "https://kalshi.com/markets/KXPRESPERSON"
+  },
+  {
+    "venue": "kalshi",
+    "market_id": "KXPRESPERSON-28-KHAR",
+    "question": "Who will win the next presidential election? - Kamala Harris",
+    "yes_price": 0.05,
+    "no_price": 0.952,
+    "url": "https://kalshi.com/markets/KXPRESPERSON"
+  },
+  {
+    "venue": "kalshi",
+    "market_id": "KXPRESPERSON-28-JSHA",
+    "question": "Who will win the next presidential election? - Josh Shapiro",
+    "yes_price": 0.028,
+    "no_price": 0.973,
+    "url": "https://kalshi.com/markets/KXPRESPERSON"
+  },
+  {
+    "venue": "kalshi",
+    "market_id": "KXGREENTERRITORY-29",
+    "question": "Will the United States acquire any part of Greenland before 2029? - Before January 21, 2029",
+    "yes_price": 0.28,
+    "no_price": 0.73,
+    "url": "https://kalshi.com/markets/KXGREENTERRITORY"
+  },
+  {
+    "venue": "kalshi",
+    "market_id": "KXNEXTODNI-29-AKEN",
+    "question": "Who will be Trump's next Director of National Intelligence? - Amaryllis Fox Kennedy",
+    "yes_price": 0.003,
+    "no_price": 0.998,
+    "url": "https://kalshi.com/markets/KXNEXTODNI"
+  },
+  {
+    "venue": "kalshi",
+    "market_id": "KXPRESPERSON-28-AOCA",
+    "question": "Who will win the next presidential election? - Alexandria Ocasio-Cortez",
+    "yes_price": 0.066,
+    "no_price": 0.937,
+    "url": "https://kalshi.com/markets/KXPRESPERSON"
+  },
+  {
+    "venue": "kalshi",
+    "market_id": "KXNEXTODNI-29-ESTE",
+    "question": "Who will be Trump's next Director of National Intelligence? - Elise Stefanik",
+    "yes_price": 0.007,
+    "no_price": 0.995,
+    "url": "https://kalshi.com/markets/KXNEXTODNI"
+  },
+  {
+    "venue": "kalshi",
+    "market_id": "KXPRESPERSON-28-TGAB",
+    "question": "Who will win the next presidential election? - Tulsi Gabbard",
+    "yes_price": 0.01,
+    "no_price": 0.993,
+    "url": "https://kalshi.com/markets/KXPRESPERSON"
+  },
+  {
+    "venue": "kalshi",
+    "market_id": "KXNEXTODNI-29-MWAL",
+    "question": "Who will be Trump's next Director of National Intelligence? - Mike Waltz",
+    "yes_price": 0.002,
+    "no_price": 0.999,
+    "url": "https://kalshi.com/markets/KXNEXTODNI"
+  },
+  {
+    "venue": "kalshi",
+    "market_id": "KXNEXTODNI-29-TCOT",
+    "question": "Who will be Trump's next Director of National Intelligence? - Tom Cotton",
+    "yes_price": 0.001,
+    "no_price": 1.0,
+    "url": "https://kalshi.com/markets/KXNEXTODNI"
+  },
+  {
+    "venue": "kalshi",
+    "market_id": "KXNEXTODNI-29-MFLY",
+    "question": "Who will be Trump's next Director of National Intelligence? - Mike Flynn",
+    "yes_price": 0.003,
+    "no_price": 0.998,
+    "url": "https://kalshi.com/markets/KXNEXTODNI"
+  },
+  {
+    "venue": "kalshi",
+    "market_id": "KXPERSONPRESMAM-45",
+    "question": "Will  become President of the United States before 2045? - Before 2045",
+    "yes_price": 0.19,
+    "no_price": 0.83,
+    "url": "https://kalshi.com/markets/KXPERSONPRESMAM"
   }
 ]
